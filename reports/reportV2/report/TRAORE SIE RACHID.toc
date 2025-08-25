@@ -1,0 +1,25 @@
+\babel@toc {french}{}\relax 
+\contentsline {section}{List of Figures}{3}{Doc-Start}%
+\contentsline {section}{List of Tables}{3}{Doc-Start}%
+\contentsline {section}{Abstract}{4}{Doc-Start}%
+\contentsline {section}{Introduction}{5}{section*.1}%
+\contentsline {section}{1. Policy Descriptions}{6}{section*.2}%
+\contentsline {subsection}{1.1 Scenarios Descriptions}{6}{section*.3}%
+\contentsline {subsection}{1.2 Estimated Financial Need}{6}{section*.4}%
+\contentsline {section}{2. Methodology}{8}{section*.5}%
+\contentsline {subsection}{2.1 Data Source and Aging}{8}{section*.6}%
+\contentsline {subsection}{2.2 Poverty and Inequality Indicators}{8}{section*.7}%
+\contentsline {subsection}{2.3 Efficiency Metric}{9}{section*.8}%
+\contentsline {section}{3. Results}{10}{section*.9}%
+\contentsline {subsection}{3.1 Baseline Poverty and Inequality between 2018 and 2024}{10}{section*.10}%
+\contentsline {subsection}{3.2 Efficiency of Scenarios}{10}{section*.11}%
+\contentsline {subsection}{3.3 Contribution to FGT Indicators Reduction}{11}{section*.12}%
+\contentsline {subsubsection}{3.3.1 National-Level Indicators}{11}{section*.13}%
+\contentsline {subsubsection}{3.3.2 Indicators by Place of Residence}{11}{section*.14}%
+\contentsline {subsection}{3.4 Impact on Gini Index}{12}{section*.15}%
+\contentsline {section}{4. Policy Implications and Recommendations}{13}{section*.16}%
+\contentsline {subsection}{4.1 Policy Implications}{13}{section*.17}%
+\contentsline {subsection}{4.2 Policy Implications}{13}{section*.18}%
+\contentsline {section}{Conclusion}{14}{section*.19}%
+\contentsline {section}{Appendix}{15}{section*.20}%
+\contentsline {section}{References}{15}{section*.21}%

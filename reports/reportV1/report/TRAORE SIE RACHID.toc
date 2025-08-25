@@ -1,0 +1,11 @@
+\babel@toc {french}{}\relax 
+\contentsline {section}{List of Figures}{3}{section*.1}%
+\contentsline {section}{List of Tables}{3}{section*.2}%
+\contentsline {section}{Abstract}{4}{section*.3}%
+\contentsline {section}{Introduction}{5}{section*.4}%
+\contentsline {section}{Policy Descriptions}{6}{section*.5}%
+\contentsline {section}{Methodology}{8}{section*.8}%
+\contentsline {section}{Results}{10}{section*.12}%
+\contentsline {section}{Policy Implications and Recommendations}{13}{section*.19}%
+\contentsline {section}{Conclusion}{14}{section*.20}%
+\contentsline {section}{References}{15}{section*.21}%

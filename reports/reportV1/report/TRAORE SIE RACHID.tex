@@ -1,0 +1,571 @@
+\documentclass[a4paper,12pt]{article}
+
+% --- Packages ---
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english,french]{babel} % English main, French secondary if needed
+\usepackage{lmodern}
+\usepackage{mathptmx} % Times Roman font
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage{hyperref}
+\usepackage{booktabs} % For professional looking tables
+\usepackage{longtable} % For tables spanning multiple pages
+\usepackage{enumitem} % For customizable lists
+\usepackage{tabularx} % For tables with adjustable column width
+\usepackage{multirow} % For merging rows in tables
+\usepackage{etoolbox} % For various utility commands
+\usepackage[most]{tcolorbox} % For colored boxes
+\usepackage{mathptmx} % Times font for text and math
+\usepackage{setspace} % For line spacing
+\usepackage{MnSymbol} % For additional math symbols
+\usepackage[Conny]{fncychap} % For chapter styling (though not used in article class, kept for consistency with original)
+\usepackage{float}
+\usepackage{setspace} 
+\usepackage{abstract}
+
+% Exemple de personnalisation
+\renewcommand{\abstractnamefont}{\normalfont\Large\bfseries\color{MidnightBlue}}
+\renewcommand{\abstracttextfont}{\normalfont\small\itshape}
+\setlength{\absleftindent}{0pt}
+\setlength{\absrightindent}{0pt}
+\setlength{\abstitleskip}{1em}
+
+% --- Page setup ---
+\geometry{left=2.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm}
+
+% --- Custom colors ---
+\definecolor{gre}{RGB}{101,191,127}
+\definecolor{gree}{RGB}{7,135,44}
+\definecolor{MidnightBlue}{RGB}{25,25,112}
+\definecolor{RoyalBlue}{RGB}{65,105,225}
+
+% --- Commands ---
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\refname}{\textcolor{RoyalBlue}{References}} % Ensures References title is colored
+
+% --- Header and footer ---
+\pagestyle{fancy}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\footrulewidth}{1.5pt}
+% Redefine headrule and footrule to ensure color is applied correctly
+\renewcommand{\headrule}{\color{MidnightBlue}\hrule width\headwidth height\headrulewidth \vskip-\headrulewidth}
+\renewcommand{\footrule}{\color{MidnightBlue}\hrule width\headwidth height\footrulewidth \vskip-\footrulewidth}
+
+\fancyhead[L]{\scriptsize{Poverty and Inequality Analysis}}
+\fancyhead[R]{\textcolor{black}{2024--2025}}
+\fancyfoot[L]{\textcolor{black}{Sié Rachid Traoré}}
+\fancyfoot[C]{%
+	\begin{tikzpicture}[remember picture, overlay]
+		\fill[MidnightBlue] (0,0) circle (1em); % Circle size
+		\node[anchor=center, text=white] at (0,0) {\thepage};
+	\end{tikzpicture}
+}
+\fancyfoot[R]{\textcolor{black}{ENSAE-ISE2}}
+
+% --- Hyperref setup ---
+\hypersetup{
+	colorlinks=true,
+	linkcolor=MidnightBlue,
+	urlcolor=RoyalBlue,
+	citecolor=MidnightBlue,
+	pdfborder={0 0 0} % Removes borders around links
+}
+
+% --- Begin document ---
+\begin{document}
+	
+	% --- Title page ---
+	\thispagestyle{empty}
+
+	\begin{tikzpicture}[remember picture,overlay]
+		\draw[very thick] ([yshift=-15pt,xshift=15pt]current page.north west) --
+		([yshift=-15pt,xshift=-15pt]current page.north east) --
+		([yshift=15pt,xshift=-15pt]current page.south east) --
+		([yshift=15pt,xshift=15pt]current page.south west) -- cycle;
+		\draw[very thick] ([yshift=-10pt,xshift=10pt]current page.north west) --
+		([yshift=-10pt,xshift=-10pt]current page.north east) --
+		([yshift=10pt,xshift=-10pt]current page.south east) --
+		([yshift=10pt,xshift=10pt]current page.south west) -- cycle;
+	\end{tikzpicture}
+
+		
+	\begin{center}
+		\vspace*{-2cm}
+		{\Large\textbf{REPUBLIC OF SENEGAL}} \\[1mm]
+		One People -- One Goal -- One Faith \\[1mm]
+		\includegraphics[scale=0.5]{senegal} \\[1mm] % Ensure senegal.png/jpg is in the same folder or provide path
+		{\large\textbf{National Agency of Statistics and Demography}} \\[1mm]
+		\includegraphics[scale=0.5]{asnd} \\[1mm] % Ensure asnd.png/jpg is in the same folder or provide path
+		{\large\textbf{National School of Statistics and Economic Analysis -- Pierre Ndiaye}} \\[1mm]
+		\includegraphics[scale=0.5]{ensae} \\[3mm] % Ensure ensae.png/jpg is in the same folder or provide path
+		{\Huge\textbf{Poverty and Inequality Analysis}} \\[5mm]
+		
+		\begin{tcolorbox}[
+			colframe=MidnightBlue,    % couleur du cadre
+			colback=MidnightBlue!10,  % couleur de fond (clair)
+			coltitle=MidnightBlue,    % couleur du titre (si utilisé)
+			sharp corners,            % coins carrés (ou enlevez pour arrondis)
+			boxrule=2pt,              % épaisseur du cadre
+			left=6pt, right=6pt, top=6pt, bottom=6pt, % marges internes
+			enhanced,
+			center title,
+			fonttitle=\bfseries\Large,
+			title=,
+			]
+			{\centering
+				{\LARGE\textbf{The Impact of Cash Transfers on Poverty and Inequality in Senegal}}\\[1mm]
+				{\large A Simulation Using the 2018 EHCVM Data Projected to 2024}
+			}
+		\end{tcolorbox}
+		\vspace*{8mm}
+	
+		{\color{MidnightBlue}\textit{Written by:}} \\[2mm]
+		{\large Sié Rachid Traoré} \\[1mm]
+		\textsc{Engineering Student in Statistics and Economics} \\[5mm]
+		
+		{\color{MidnightBlue}\textit{Supervised by:}} \\[2mm]
+		{\large Mr. Omar SENE} \\[1mm]
+		\textsc{ENSAE Teacher} \\[20mm]
+		
+		\textcopyright\ July 2025
+	\end{center}
+	
+	\newpage
+	
+	\vspace*{30mm}
+	
+	% Table of contents
+	\renewcommand{\contentsname}{Table of Contents}
+	\renewcommand{\listfigurename}{List of Figures}
+	\renewcommand{\listtablename}{List of Tables}
+	
+	\tableofcontents
+	\newpage
+	
+	\addcontentsline{toc}{section}{\listfigurename} 
+	\listoffigures
+	
+	\addcontentsline{toc}{section}{\listtablename} 
+	\listoftables
+	\newpage
+	
+
+	\onehalfspacing % Pour un interligne de 1,5
+	% ou \doublespacing % Pour un double interligne
+	
+	% --- Abstract Section ---
+	\renewcommand{\abstractname}{Abstract}
+	
+	\vspace*{30mm}
+	\begin{abstract}
+		\addcontentsline{toc}{section}{Abstract} 
+		\vspace*{10mm}
+		This study evaluates the simulated impact of cash transfer programs on poverty and inequality in Senegal, using data from the 2018 Harmonized Survey on Households’ Living Conditions (EHCVM) projected to 2024. Through a robust methodological framework, the analysis incorporates adjustments for population growth, GDP changes, and inflation to reflect the 2024 economic context. The study examines multiple policy scenarios, including universal and targeted cash transfers, and employs Foster-Greer-Thorbecke (FGT) poverty indices and the Gini coefficient to measure changes in poverty incidence, depth, severity, and income distribution.
+		
+		Key findings reveal that targeted interventions—particularly those focusing on rural households, households with young children, or disabled members—are more cost-effective and efficient in reducing poverty gaps compared to universal transfers. For instance, policies targeting people with disabilities achieved the highest efficiency, followed by those supporting households with children under 18 or under 5. Rural Universal Cash Transfers (UCT) also demonstrated significant reductions in rural poverty and income inequality, as reflected by the Gini index.
+		
+		The study underscores the importance of prioritizing targeted social protection measures to optimize resource allocation and fiscal sustainability. It provides actionable recommendations for policymakers, advocating for strategies that combine cash transfers with broader socio-economic initiatives to foster inclusive development. By leveraging evidence-based insights, Senegal can enhance the effectiveness of its poverty alleviation efforts and promote equitable growth.
+		
+		\vspace*{15mm}
+		\textbf{Keywords}: Cash transfers, poverty , inequality, Senegal, FGT indices, Gini coefficient, targeted interventions.
+	\end{abstract}
+	
+	\newpage
+	
+	% --- Main sections with content guidance based on Project-2025-ISE2.pdf ---
+	\vspace*{8mm}
+	\section*{\textcolor{MidnightBlue}{Introduction}}
+	\addcontentsline{toc}{section}{Introduction}
+	\vspace*{8mm}
+	Poverty and inequality remain persistent global challenges, particularly in developing nations, hindering sustainable development and societal well-being. In response, social protection systems, notably cash transfer programs, have emerged as pivotal tools in national strategies to alleviate deprivation and foster more equitable societies. These programs aim to provide a safety net for vulnerable populations, enhance human capital, and stimulate local economies, thereby holding significant potential for transformative socio-economic outcomes.
+	
+	This report focuses on Senegal, a West African nation actively engaged in efforts to combat poverty and reduce disparities. Utilizing data from the 2018 Harmonized Survey on Households' Living Conditions (EHCVM), this study conducts a comprehensive simulation to evaluate the prospective impact of various cash transfer policies on poverty and inequality metrics in 2024. By aging the 2018 dataset to reflect the projected economic and demographic context of 2024, the analysis seeks to provide forward-looking insights into the effectiveness of different policy interventions.
+	
+	The primary objective of this assignment is to quantitatively assess how household living conditions, as measured by Foster-Greer-Thorbecke (FGT) poverty indices and the Gini coefficient, respond to the implementation of targeted cash transfer schemes. Through a detailed examination of efficiency, cost-effectiveness, and disaggregated impacts across urban and rural areas, this study aims to identify the most impactful and sustainable social protection strategies for Senegal.
+	
+	\newpage
+	\section*{\textcolor{MidnightBlue}{I. Policy Descriptions}}
+	\addcontentsline{toc}{section}{Policy Descriptions}
+	\vspace*{5mm}
+	
+	\subsection*{\textcolor{MidnightBlue}{A. Scenarios Descriptions }}
+	\vspace*{5mm}
+	The specific scenarios under consideration are summarized in Table \ref{tab:policy_scenarios}.
+	% BEGIN TABLE INSERTION
+	\begin{table}[H]
+		\centering
+		\caption{Description of Cash Transfer Policy Scenarios}
+		\label{tab:policy_scenarios}
+		\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{0.3\textwidth} X @{}}
+			\toprule
+			\textbf{Scenarios} & \textbf{Implementation} \\
+			\midrule
+			Universal Cash Transfer & All households receive an annual stipend of 100,000. \\
+			Rural Universal Cash Transfer & All rural households receive the stipend. \\
+			Households with children under 2 & Only households with children aged under 2 receive the stipend. \\
+			Households with children under 2 in rural area & Only households in the rural area with children aged under 2 receive the stipend. \\
+			Households with children under 5 & Only households with children aged under 5 receive the stipend. \\
+			Households with children under 18 & Only households with children aged under 18 receive the stipend. \\
+			Households with elders & Only households with a member aged more than 65 receive the stipend. \\
+			Households with member with disability & Only households containing at least one disabled member receive the stipend. \\
+			\bottomrule
+		\end{tabularx}
+	\end{table}
+	
+	\subsection*{\textcolor{MidnightBlue}{B. Estimated Financial Need}}
+	\vspace*{5mm}
+	Following the presentation of the different cash transfer policy scenarios, Figures 1 and 2 provide a comparative overview of the estimated financial need associated with each intervention. 
+	
+	Figure 1 displays the absolute cost of each policy in monetary terms, highlighting the substantial budgetary implications of universal programs compared to more targeted approaches. Universal transfers, while inclusive, represent the highest financial burden due to their broad coverage, whereas targeted schemes—such as those focused on rural households or specific age groups—require significantly less funding.
+	
+	Figure 2 complements this analysis by expressing the estimated financial need as a share of Senegal’s projected 2024 GDP. This perspective allows for a macroeconomic assessment of each scenario’s affordability. Universal policies account for a substantial percentage of GDP, raising concerns about fiscal sustainability. In contrast, targeted interventions show relatively low GDP shares, suggesting they are more feasible within the country's economic capacity.
+	
+	Together, these figures offer crucial insights into the trade-offs between coverage and fiscal viability, reinforcing the importance of strategic targeting in the design of effective and sustainable social protection policies.
+	
+	\begin{figure}[H]
+		\centering
+		\caption{Estimated Financial Need}
+		\includegraphics[width=0.7\textwidth]{g1}
+		\label{fig:g1}
+		\vspace{0.5em}
+		
+		{\footnotesize \textit{Source: Author’s calculations using EHCVM 2018 dataset aged to 2024.}}
+	\end{figure}
+	
+	
+	\begin{figure}[H]
+		\centering
+		\caption{Estimated Financial Need ( GDP share)}
+		\includegraphics[width=0.7\textwidth]{g2}
+		\label{fig:g2}
+		\vspace{0.5em}
+		
+		{\footnotesize \textit{Source: Author’s calculations using EHCVM 2018 dataset aged to 2024.}}
+	\end{figure}
+	
+	\newpage
+	
+	\section*{\textcolor{MidnightBlue}{II. Methodology}}
+	\addcontentsline{toc}{section}{Methodology}
+	\vspace*{5mm}
+		
+	\subsection*{\textcolor{MidnightBlue}{A. Data Source and Aging}}
+	This study is based on data from the 2018 Harmonized Survey on Households’ Living Conditions.
+	
+	Since the dataset originates from a 2018 survey, adjustments were made to simulate the socio-economic conditions of 2024. This process, referred to as data aging, aligned the dataset with the projected economic and demographic context of 2024.
+	\begin{itemize}[label=\textbullet]
+		\item \textbf{Population:} Population figures were updated to reflect projected growth.
+		\item \textbf{GDP and GDP per Capita:} Adjustments were made for anticipated changes in overall economic output and income per individual.
+		\item \textbf{Price Indexes:} Inflationary effects were incorporated to reflect changes in purchasing power and the cost of living over time.
+	\end{itemize}
+
+	Specifically, this involved adjusting weights, incomes by GDP growth, and the poverty line by inflation.
+	
+	\begin{table}[h]
+		\centering
+		\caption{Data Aging – Key Results}
+		\label{tab:data_aging_results}
+		\begin{tabular}{lcc}
+			\toprule
+			\textbf{Indicator} & \textbf{2018} & \textbf{2024} \\
+			\midrule
+			Population & 15,967,476 & 18,593,261 \\
+			GDP (in \(10^{16}\)) & 1.26149 & 1.66084 \\
+			GDP Growth (\%) & \multicolumn{2}{c}{31.66} \\
+			Inflation (Cumulative Factor) & \multicolumn{2}{c}{1.23897} \\
+			Poverty Threshold & 333,440.5 & 413,121.31 \\
+			\bottomrule
+		\end{tabular}
+		\vspace{0.5em}
+		
+		{\footnotesize \textit{Source: Author’s calculations based on World Bank data}}
+	\end{table}
+	
+	
+	\subsection*{\textcolor{MidnightBlue}{B. Poverty and Inequality Indicators}}
+	The analysis employs widely recognized indicators to assess poverty and inequality:
+	
+	\begin{itemize}[label=\textbullet]
+		\item \textbf{Foster-Greer-Thorbecke (FGT) Poverty Indices:} These include the headcount ratio (P0), poverty gap (P1), and poverty severity (P2), providing comprehensive measures of poverty incidence, depth, and severity.
+		The Foster-Greer-Thorbecke (FGT) class of poverty measures is given by the general formula:
+		
+		\[
+		P_{\alpha} = \frac{1}{N} \sum_{i=1}^{N} \left( \frac{z - x_i}{z} \right)^\alpha I(x_i \leq z)
+		\]
+		
+		where:
+		\begin{itemize}[label=\textbullet]
+			\item \( P_{\alpha} \) is the FGT poverty index for a given \(\alpha\).
+			\item \( N \) is the total population.
+			\item \( z \) is the poverty line.
+			\item \( x_i \) is the income or consumption of the \(i\)-th individual.
+			\item \( I(x_i \leq z) \) is an indicator function that equals 1 if \( x_i \leq z \) and 0 otherwise.
+			\item \(\alpha\) is a parameter that determines the sensitivity of the poverty measure to the distribution of income among the poor.
+		\end{itemize}
+		
+		\begin{table}[h]
+			\centering
+			\caption{FGT Poverty Indices}
+			\label{tab:fgt_indices}
+			\begin{tabular}{ccc}
+				\toprule
+				\(\alpha\) & \(P_{\alpha}\) & Index \\
+				\midrule
+				0 & \(P_0 = H\) & Headcount Ratio \\
+				1 & \(P_1 = PG\) & Poverty Gap Index \\
+				2 & \(P_2 = PG2\) & Poverty Gap Squared \\
+				\vdots & \vdots & \vdots \\
+				\(\infty\) & \(P_{\infty}\) & Weights the poorest person \\
+				\bottomrule
+			\end{tabular}
+			\vspace{0.5em}
+			
+			{\footnotesize \textit{Source:Course material, Mr. Sene, ENSAE, academic year 2024–2025.}}
+		\end{table}
+		
+		\item \textbf{Gini Coefficient:} This widely used metric quantifies income inequality across the population.
+	\end{itemize}
+	
+	\subsection*{\textcolor{MidnightBlue}{C. Efficiency Metric}}
+	The efficiency of each cash transfer scenario allows for classification and comparison of the cost-effectiveness of different policies.
+	This metric is calculated using the following formula:
+	\[
+	\text{Efficiency} = \frac{\text{Gap}_{\text{Baseline}} - \text{Gap}_{\text{Endline}}}{\text{Total Transfers}}
+	\]
+	where:
+	\begin{itemize}[label=\textbullet]
+		\item \textbf{\(\text{Gap}_{\text{Baseline}}\)} represents the aggregate poverty gap before the intervention.
+		\item \textbf{\(\text{Gap}_{\text{Endline}}\)} represents the aggregate poverty gap after the intervention.
+		\item \textbf{\(\text{Total Transfers}\)} refers to the total monetary amount disbursed for the specific policy scenario.
+	\end{itemize}
+
+	\newpage
+	\section*{\textcolor{MidnightBlue}{III. Results}}
+	\addcontentsline{toc}{section}{Results}
+	\vspace*{5mm}
+	
+	This section presents the findings of the study, evaluating the performance of each policy scenario in terms of efficiency and effectiveness . It discusses the specific impacts of each policy on poverty reduction and the narrowing of socio-economic inequalities, supported by relevant tables and figures.
+	
+	\subsection*{\textcolor{MidnightBlue}{A. Baseline Poverty and Inequality between 2018 and 2024 }}
+	After aging the data to simulate the 2024 economic and demographic context, the FGT and Gini indicators for 2024 were calculated. A comparison between the 2018 and 2024 indicators analyzed how poverty and inequality measures evolved over time, providing insights into the initial state and potential impacts of cash transfer policies.	
+
+	\begin{table}[h]
+		\centering
+		\caption{Gini Index and Poverty Indicators (FGT) comparison between 2018 and 2024}
+		\label{tab:combined_indicators}
+		\begin{tabular}{lcccccc}
+			\toprule
+			\textbf{Year / Area} & \textbf{Gini Index} & \textbf{FGT0} & \textbf{FGT1} & \textbf{FGT2} \\
+			\midrule
+			\textbf{National} & & & & \\
+			2018 & 0.397720462 & 37.78 & 0.103 & 0.039 \\
+			2024 & 0.39725499 & 33.54 & 0.087 & 0.335 \\
+			\midrule
+			\textbf{Urban} & & & & \\
+			2018 & 0.403345261 & 19.84 & 0.046 & 0.017 \\
+			2024 & 0.402770353 & 16.01 & 0.038 & 0.160 \\
+			\midrule
+			\textbf{Rural} & & & & \\
+			2018 & 0.315852918 & 53.57 & 0.153 & 0.059 \\
+			2024 & 0.315650477 & 48.98 & 0.130 & 0.490 \\
+			\bottomrule
+		\end{tabular}
+		\vspace{0.5em}
+		
+		{\footnotesize \textit{Source:Author’s calculations using EHCVM 2018 dataset aged to 2024}}
+		
+	\end{table}
+
+	The Gini index slightly decreased from 2018 to 2024 at the national level, indicating a minor improvement in income equality. Urban areas show a slight decrease, while rural areas remain almost unchanged.There is a noticeable reduction in the headcount ratio from 2018 to 2024 across national, urban, and rural areas, suggesting a decrease in the proportion of the population living in poverty.The poverty gap has decreased, indicating that the depth of poverty has lessened over time.There is a significant increase in the poverty severity index, particularly in rural areas, which might suggest that while fewer people are in poverty, those who remain are experiencing more severe poverty.
+
+	\subsection*{\textcolor{MidnightBlue}{B. Efficiency of Scenarios}}
+	\begin{table}[h]
+		\centering
+		\caption{Efficiency of Cash Transfer Policy Scenarios }
+		
+		\label{tab:cash_transfer_efficiency_sorted}
+		
+		\vspace*{2mm}
+		\begin{tabular}{lc}
+			\toprule
+			\textbf{Scenario} & \textbf{Efficiency (per billion FCFA)} \\
+			\midrule
+			People with Disability & \(7.13 \times 10^{-5}\) \\
+			Children under 18 & \(5.77 \times 10^{-5}\) \\
+			Children under 5 & \(5.30 \times 10^{-5}\) \\
+			Children under 2 rural & \(4.13 \times 10^{-5}\) \\
+			Households with elder & \(4.24 \times 10^{-5}\) \\
+			Rural UCT & \(4.09 \times 10^{-5}\) \\
+			Children under 2 & \(4.82 \times 10^{-5}\) \\
+			Universal Cash Transfer & \(3.69 \times 10^{-5}\) \\
+			\bottomrule
+		\end{tabular}
+		\vspace{0.5em}
+		
+		{\footnotesize \textit{Source:Author’s calculations using EHCVM 2018 dataset aged to 2024}}
+	\end{table}
+
+	The scenario targeting people with disabilities is the most efficient, followed by those targeting children under 18 and children under 5.
+    Universal Cash Transfer is the least efficient, suggesting that targeted approaches are more cost-effective in reducing poverty.
+
+	\subsection*{\textcolor{MidnightBlue}{C. Contribution to FGT Indicators Reduction}}
+		% 1. National-Level Indicators
+	\subsubsection*{\textcolor{MidnightBlue}{A. National-Level Indicators}}
+	
+	\begin{table}[H]
+		\centering
+		\caption{Poverty and Inequality Indicators – National Level}
+		\vspace*{2mm}
+		\begin{tabular}{lccc}
+			\toprule
+			\textbf{Scenario}          & \textbf{FGT0} & \textbf{FGT1} & \textbf{FGT2} \\
+			\midrule
+			2018                       & 37.78         & 0.103         & 0.039         \\
+			2024                       & 33.54         & 0.087         & 0.335         \\
+			Universal Cash Transfer    & 32.02         & 0.081         & 0.029         \\
+			Children under 18          & 32.40         & 0.082         & 0.030         \\
+			Children under 5           & 32.46         & 0.083         & 0.030         \\
+			People with Disability     & 32.73         & 0.083         & 0.030         \\
+			Children under 2           & 32.26         & 0.081         & 0.029         \\
+			Rural UCT                  & 32.04         & 0.081         & 0.029         \\
+			Children under 2 rural     & 32.97         & 0.085         & 0.031         \\
+			Households with elder      & 33.10         & 0.086         & 0.031         \\
+			\bottomrule
+		\end{tabular}
+		\vspace{0.5em}
+		
+		{\footnotesize \textit{Source:Author’s calculations using EHCVM 2018 dataset aged to 2024}}
+	\end{table}
+	
+	All scenarios show a reduction in FGT0, FGT1, and FGT2 compared to the 2024 baseline, indicating improvements in poverty incidence, depth, and severity. Universal Cash Transfer and Rural UCT scenarios show the most significant reductions in FGT indicators
+	
+		% 2. Indicators by Place of Residence
+\subsubsection*{\textcolor{MidnightBlue}{B. Indicators by Place of Residence}}
+		
+	Rural areas generally show higher FGT0, FGT1, and FGT2 values compared to urban areas, indicating higher levels of poverty and severity in rural regions.
+	Universal Cash Transfer and Rural UCT scenarios show significant reductions in rural poverty indicators, suggesting these policies are particularly effective in rural areas.
+	
+	\begin{table}[H]
+		\centering
+		\caption{Poverty and Inequality Indicators by Scenario and Area}
+		\label{tab:fgt_combined}
+		\vspace*{2mm}
+		\begin{tabular}{lcccccc}
+			\toprule
+			\multirow{2}{*}{\textbf{Scenario}} & \multicolumn{2}{c}{\textbf{FGT0}} & \multicolumn{2}{c}{\textbf{FGT1}} & \multicolumn{2}{c}{\textbf{FGT2}} \\
+			\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7}
+			& Rural & Urban & Rural & Urban & Rural & Urban \\
+			\midrule
+			2018                      & 53.57 & 19.84 & 0.153 & 0.046 & 0.153 & 0.046 \\
+			2024                      & 48.98 & 16.01 & 0.130 & 0.038 & 0.130 & 0.038 \\
+			Universal Cash Transfer   & 46.82 & 15.22 & 0.121 & 0.035 & 0.044 & 0.012 \\
+			Children under 18         & 46.82 & 16.01 & 0.121 & 0.038 & 0.044 & 0.013 \\
+			Children under 5          & 47.45 & 15.43 & 0.123 & 0.036 & 0.045 & 0.013 \\
+			People with Disability    & 47.45 & 16.01 & 0.123 & 0.038 & 0.045 & 0.013 \\
+			Children under 2          & 47.14 & 15.35 & 0.122 & 0.036 & 0.044 & 0.012 \\
+			Rural UCT                 & 46.83 & 15.22 & 0.121 & 0.035 & 0.044 & 0.012 \\
+			Children under 2 rural    & 48.15 & 15.72 & 0.127 & 0.037 & 0.047 & 0.013 \\
+			Households with elder     & 48.36 & 15.77 & 0.128 & 0.037 & 0.047 & 0.013 \\
+			\bottomrule
+		\end{tabular}
+		\vspace{0.5em}
+		
+		{\footnotesize \textit{Source:Author’s calculations using EHCVM 2018 dataset aged to 2024}}
+	\end{table}
+	
+
+
+	\subsection*{\textcolor{MidnightBlue}{D. Impact on Gini Index}}
+	
+	\begin{table}[H]
+		\centering
+		\caption{Gini Indices by Policy Scenario}
+		\vspace*{2mm}
+		\begin{tabular}{l c}
+			\toprule
+			\textbf{Scenario}             & \textbf{Gini} \\
+			\midrule
+			UCT                           & 0.394852 \\
+			Children under 18             & 0.394039 \\
+			Children under 5              & 0.393803 \\
+			People with Disability        & 0.394821 \\
+			Children under 2              & 0.392551 \\
+			Rural UCT                     & 0.392025 \\
+			Children under 2 rural        & 0.396039 \\
+			Households with elder         & 0.396126 \\
+			\bottomrule
+		\end{tabular}
+		\vspace{0.5em}
+		
+		{\footnotesize \textit{Source:Author’s calculations using EHCVM 2018 dataset aged to 2024}}
+	\end{table}
+	
+	All scenarios show a slight reduction in the Gini index compared to the baseline, indicating improvements in income equality.The Rural UCT scenario shows the lowest Gini index, suggesting it is the most effective in reducing income inequality.
+	
+	\newpage
+	\section*{\textcolor{MidnightBlue}{IV. Policy Implications and Recommendations}}
+	\addcontentsline{toc}{section}{Policy Implications and Recommendations}
+	\vspace*{5mm}
+
+	Based on the analysis of cash transfer programs in Senegal, the following policy implications are recommended:
+	
+	\vspace*{5mm}
+
+	\begin{enumerate}[label=\textbullet]
+		\item \textbf{Targeted Interventions:}
+		\begin{itemize}[label=\textbullet]
+			\item \textbf{Focus on Vulnerable Groups:} Policies targeting households with children under 2, under 5, and under 18, as well as those with disabled members, have shown higher efficiency in reducing poverty. Policymakers should prioritize these groups to maximize the impact of social protection measures.
+			\item \textbf{Rural Emphasis:} Given the higher levels of poverty and severity in rural areas, targeted interventions in these regions are crucial. Policies like Rural Universal Cash Transfers (UCT) can significantly reduce rural poverty indicators.
+		\end{itemize}
+		
+		\item \textbf{Cost-Effectiveness:}
+		\begin{itemize}[label=\textbullet]
+			\item \textbf{Resource Allocation:} Allocate resources to the most cost-effective interventions. The analysis shows that targeted transfers are more cost-effective than universal transfers. Policymakers should consider the fiscal sustainability of universal programs and the potential for targeted schemes to achieve similar or better outcomes with lower costs.
+		\end{itemize}
+		
+		\item \textbf{Income Inequality:}
+		\begin{itemize}[label=\textbullet]
+			\item \textbf{Reducing Inequality:} Policies such as Rural UCT have shown promise in reducing income inequality, as indicated by the Gini index. Implementing such policies can help in fostering more equitable income distribution.
+		\end{itemize}
+		
+	\end{enumerate}
+	
+	\newpage
+	
+	\section*{\textcolor{MidnightBlue}{Conclusion}}
+	\addcontentsline{toc}{section}{Conclusion}
+	\vspace*{5mm}
+
+	This study has provided a comprehensive analysis of the impact of various cash transfer programs on poverty and inequality in Senegal, utilizing data from the 2018 Harmonized Survey on Households' Living Conditions projected to 2024. The findings underscore the potential of targeted cash transfer interventions to significantly reduce poverty and inequality, particularly when focused on vulnerable groups and rural areas.
+	
+	The analysis revealed that targeted cash transfer policies, especially those directed at households with young children, disabled members, and rural populations, are more cost-effective and efficient in reducing poverty gaps compared to universal transfers. These targeted approaches not only maximize the impact of social protection measures but also ensure fiscal sustainability, making them a prudent choice for policymakers.
+	
+	Moreover, the study highlighted the importance of a comprehensive approach that integrates cash transfers with other social protection measures, such as education, healthcare, and employment opportunities. This holistic strategy addresses the multifaceted nature of poverty and inequality, fostering long-term socio-economic development.
+	
+	The insights gained from this analysis offer valuable guidance for policymakers in designing and implementing effective and sustainable social protection strategies. By prioritizing targeted interventions, engaging with stakeholders, and adopting a data-driven approach, Senegal can make significant strides in alleviating poverty and promoting inclusive development.
+	
+	In conclusion, this report advocates for strategic resource allocation and evidence-based policy formulation to optimize the impact of social protection measures. The recommendations provided aim to enhance Senegal's capacity to build a more equitable and resilient future, ultimately contributing to the broader goals of sustainable development and societal well-being.
+	
+	\newpage
+	
+	\section*{\textcolor{MidnightBlue}{References}}
+	\addcontentsline{toc}{section}{References}
+	\vspace*{5mm}
+
+	\begin{itemize}
+		\item \texttt{Project 2025 ISE2}
+		\item \texttt{ENSAE Poverty and inequality course }
+		\item \texttt{basicinformation\_document\_sen}
+		\item \texttt{ddi-documentation-french-231}
+		\item \texttt{Projections-demographiques\_2023-2073}
+		\item \texttt{Rapport\_Final\_EHCVM\_2028-2019\_VF\_0}
+		\item \texttt{Rapport-final-EHCVM-vf-Senegal2021-2022 }
+		\item \texttt{sen\_ehcvm1\_nomenclature\_vaguel}
+	\end{itemize}
+\end{document}
